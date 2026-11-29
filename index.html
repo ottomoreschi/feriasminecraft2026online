@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FeriasMinecraft2026Online.online</title>
+<style>
+body{ font-family:'Comic Sans MS','Comic Sans',cursive,sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>FeriasMinecraft2026Online.online</h1>
+
+<h2>Contagem regressiva</h2>
+<p>Ultimo dia de ferias - Unicus (27 de janeiro): <span id="cdu">...</span></p>
+<p>Ultimo dia de ferias - CSSG (25 de janeiro): <span id="cdc">...</span></p>
+
+<h2>Servidor</h2>
+<p>IP: play02.endhosting.com.br</p>
+<p>Port: 26859</p>
+<p>Versao: 1.20.1 (Forge)</p>
+
+<h2>Mods</h2>
+<ul>
+<li>Alex's Caves</li>
+<li>Iron Chests</li>
+<li>Ice and Fire</li>
+<li>Mowzie's Mobs</li>
+<li>Iron Spells 'n Spellbooks</li>
+<li>Spartan Weaponry</li>
+<li>Chipped</li>
+</ul>
+
+<script>
+var targets = {
+  cdu: new Date('2027-01-27T00:00:00-03:00').getTime(),
+  cdc: new Date('2027-01-25T00:00:00-03:00').getTime()
+};
+function format(diff){
+  if(diff <= 0) return "acabou";
+  var d = Math.floor(diff/86400000);
+  var h = Math.floor(diff%86400000/3600000);
+  var m = Math.floor(diff%3600000/60000);
+  var s = Math.floor(diff%60000/1000);
+  return d+"d "+h+"h "+m+"m "+s+"s";
+}
+function tick(){
+  var now = Date.now();
+  document.getElementById('cdu').textContent = format(targets.cdu - now);
+  document.getElementById('cdc').textContent = format(targets.cdc - now);
+}
+tick();
+setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
